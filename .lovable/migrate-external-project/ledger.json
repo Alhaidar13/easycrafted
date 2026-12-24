@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schema",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "records",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "auth identities",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "authorization",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "external providers",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "preserve: WhatsApp click-to-chat link (wa.me), no key needed",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "preserve: stateless booking validation server function",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "callbacks",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "webhooks",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "secrets",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "not applicable: no source capability detected",
+    "status": "not applicable",
+    "next_action": null
+  },
+  {
+    "capability": "cutover",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "publish from this project when ready",
+    "status": "pending",
+    "next_action": "Owner publishes this project when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "Uploaded code archive (EasyCraft website), inspected call sites",
+    "outcome": "build, tests, preview",
+    "status": "verified",
+    "next_action": null
+  }
+]

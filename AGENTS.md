@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the TanStack Start target runtime and pinned packages; import source features without replacing platform infrastructure.
+- Centralize bilingual copy in a React language context and dictionary so all sections change together.
+- Keep booking validation shared by client and server; derive prices from the original Jakarta schedule, never client input.

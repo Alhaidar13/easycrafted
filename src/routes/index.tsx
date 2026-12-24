@@ -1,23 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Benefits } from "@/components/home/Benefits";
+import { Bonus } from "@/components/home/Bonus";
+import { Faq } from "@/components/home/Faq";
+import { Features } from "@/components/home/Features";
+import { FinalCta } from "@/components/home/FinalCta";
+import { FounderNote } from "@/components/home/FounderNote";
+import { Hero } from "@/components/home/Hero";
+import { Portfolio } from "@/components/home/Portfolio";
+import { Pricing } from "@/components/home/Pricing";
+import { Services } from "@/components/home/Services";
+import { Testimonials } from "@/components/home/Testimonials";
+import { WhyWebsite } from "@/components/home/WhyWebsite";
+
+const title = "EasyCraft — Professional Website Development for Your Business";
+const description =
+  "EasyCraft helps businesses build a professional digital presence through modern landing pages, company profile websites, and e-commerce solutions.";
+const keywords =
+  "Jasa pembuatan website, Jasa website UMKM, Landing page, Website company profile, Website e-commerce, Website development Indonesia";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { name: "keywords", content: keywords },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <WhyWebsite />
+      <Services />
+      <Pricing />
+      <Features />
+      <Benefits />
+      <Portfolio />
+      <Testimonials />
+      <Bonus />
+      <FounderNote />
+      <FinalCta />
+      <Faq />
+    </>
   );
 }
