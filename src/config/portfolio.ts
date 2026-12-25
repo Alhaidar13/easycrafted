@@ -2,7 +2,7 @@
 //
 // Cara menambahkan screenshot asli (STEP 2):
 //   taruh file di src/assets/portfolio/<id>/slide-1.<ext>, slide-2.<ext>, slide-3.<ext>
-//   <id> = getinskills | housen | auretta | qyvento, <ext> = webp | png | jpg | jpeg.
+//   <id> = getinskills | housen | auretta-restaurant | qyvento, <ext> = webp | png | jpg | jpeg.
 // File ditemukan otomatis saat build, jadi tidak perlu mengubah kode.
 // Selama file belum ada, galeri menampilkan kartu netral bernama proyek, bukan gambar lain.
 
@@ -60,13 +60,13 @@ export const portfolioProjects: PortfolioProject[] = [
     slides: slides("housen", "Housen"),
   },
   {
-    id: "auretta",
+    id: "auretta-restaurant",
     name: "Auretta Restaurant",
     category: "Restoran",
     description:
       "Website restoran modern di Jakarta yang memperkenalkan suasana, menu, dan pengalaman makan di tempatnya.",
     url: "https://auretta-restaurant.lovable.app/",
-    slides: slides("auretta", "Auretta Restaurant"),
+    slides: slides("auretta-restaurant", "Auretta Restaurant"),
   },
   {
     id: "qyvento",

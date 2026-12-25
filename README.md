@@ -33,3 +33,10 @@ npm test
 - Harga mengikuti jadwal periode (zona waktu Jakarta) dan tervalidasi ulang saat pemesanan.
 - Seni abstrak kartu harga ada di `public/images/pricing/` (ilustrasi dekoratif, bukan karya portofolio).
 - Animasi menghormati `prefers-reduced-motion`.
+
+## Status STEP 2
+- 12 screenshot asli (dari `Preview Slider.docx`) ada di `src/assets/portfolio/{getinskills,housen,auretta-restaurant,qyvento}/slide-1..3.webp`.
+- Galeri detail: 3 slide per proyek, tombol prev/next, indikator, geser (swipe) di mobile, tombol Preview Website membuka tab baru.
+- Testimoni: bagian disembunyikan sampai `src/config/testimonials.ts` diisi testimoni asli (maks. 12).
+- EmailJS: manual, lihat `docs/EMAILJS_SETUP.md`. Tanpa kredensial form jujur menyatakan email belum aktif.
+- Build menghasilkan `.output/` (Nitro, target Cloudflare Worker), bukan `dist`. Preview lokal: `npx wrangler dev -c .output/server/wrangler.json`.
