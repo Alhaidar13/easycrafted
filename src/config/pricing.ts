@@ -1,23 +1,22 @@
-import { contact, contactHref } from "@/config/site";
+import { contact } from "@/config/site";
 
-// Single source of truth for EasyCraft pricing: schedule, period detection, formatting and
-// the WhatsApp order message. Components never hold a price of their own.
+// Satu sumber data harga KrafNifo: jadwal, deteksi periode, format rupiah, isi paket,
+// dan pesan WhatsApp. Komponen tidak menyimpan harga sendiri. Ubah teks/isi paket di file ini.
 
 export type PackageId = "starter" | "business" | "commerce";
 export type PeriodId = "jan-apr" | "may-sep" | "oct-dec";
-export type Locale = "id" | "en";
 
 export const packageOrder: PackageId[] = ["starter", "business", "commerce"];
 
 type Period = {
   id: PeriodId;
-  // Inclusive month range, 1 = January.
+  // Rentang bulan inklusif, 1 = Januari.
   startMonth: number;
   endMonth: number;
   prices: Record<PackageId, number>;
 };
 
-// Repeats every calendar year, oldest to newest within a year.
+// Berulang setiap tahun kalender.
 const periods = [
   {
     id: "jan-apr",
@@ -41,64 +40,73 @@ const periods = [
 
 const [periodOne, periodTwo, periodThree] = periods;
 
-// All pricing copy uses the shared language selection; prices remain identical in both languages.
+// Bonus yang ikut di semua paket (dari penawaran KrafNifo sebelumnya).
+export const sharedBonuses = [
+  "Konsultasi awal gratis",
+  "Pengaturan SEO dasar",
+  "Optimasi tampilan responsif",
+  "Bantuan saat peluncuran",
+] as const;
+
 export const pricingText = {
-  id: {
-    sectionLabel: "Harga",
-    headingLead: "Pilih Paket yang Sesuai dengan",
-    headingAccent: "Kebutuhan Bisnis Anda.",
-    sectionText:
-      "Harga mengikuti periode yang sedang berjalan dan diperbarui otomatis setiap pergantian periode.",
-    periodPrefix: "Periode",
-    currentPriceLabel: "Harga periode ini",
-    previousPriceLabel: "Harga periode sebelumnya",
-    cta: "Pesan Sekarang",
-    periods: {
-      "jan-apr": "Januari–April",
-      "may-sep": "Mei–September",
-      "oct-dec": "Oktober–Desember",
-    },
-    packages: {
-      starter: {
-        tier: "Starter",
-        name: "Landing Page",
-        description:
-          "Untuk bisnis yang membutuhkan website promosi yang fokus, kampanye produk, atau halaman untuk menjaring calon pelanggan.",
-      },
-      business: {
-        tier: "Business",
-        name: "Company Profile",
-        description:
-          "Untuk bisnis yang membutuhkan identitas online profesional, informasi perusahaan, deskripsi layanan, dan presentasi portofolio.",
-      },
-      commerce: {
-        tier: "Commerce",
-        name: "E-Commerce",
-        description:
-          "Untuk bisnis yang ingin menjual produk secara online dengan katalog produk, detail produk, keranjang belanja, checkout, dan integrasi payment gateway.",
-      },
-    },
-    whatsappMessage: (pkg: string, price: string, period: string) =>
-      `Halo EasyCraft, saya ingin memesan paket ${pkg} dengan harga ${price} (periode ${period}).`,
+  sectionLabel: "Harga",
+  headingLead: "Pilih paket yang pas untuk",
+  headingAccent: "bisnis Anda.",
+  sectionText:
+    "Harga mengikuti periode yang sedang berjalan dan berubah otomatis saat periode berganti.",
+  periodPrefix: "Periode",
+  priceSuffix: "/ periode ini",
+  previousPriceLabel: "Periode sebelumnya",
+  cta: "Pesan Sekarang",
+  contentsTitle: "Isi Paket",
+  bonusTitle: "Ada di Semua Paket",
+  periods: {
+    "jan-apr": "Januari–April",
+    "may-sep": "Mei–September",
+    "oct-dec": "Oktober–Desember",
   },
-  en: {
-    sectionLabel: "Pricing",
-    headingLead: "Choose the Right Package for",
-    headingAccent: "Your Business Needs.",
-    sectionText: "Prices follow the current period and update automatically when a new period begins.",
-    periodPrefix: "Period",
-    currentPriceLabel: "Current period price",
-    previousPriceLabel: "Previous period price",
-    cta: "Book Now",
-    periods: { "jan-apr": "January–April", "may-sep": "May–September", "oct-dec": "October–December" },
-    packages: {
-      starter: { tier: "Starter", name: "Landing Page", description: "For businesses that need a focused promotional website, product campaign, or page to attract potential customers." },
-      business: { tier: "Business", name: "Company Profile", description: "For businesses that need a professional online identity, company information, service descriptions, and a portfolio presentation." },
-      commerce: { tier: "Commerce", name: "E-Commerce", description: "For businesses that want to sell online with a product catalog, product details, shopping cart, checkout, and payment gateway integration." },
+  packages: {
+    starter: {
+      tier: "Starter Plan",
+      name: "Landing Page",
+      description:
+        "Untuk promosi yang fokus: kampanye produk atau halaman yang mengajak calon pelanggan menghubungi Anda.",
+      features: [
+        "Tata letak fokus pada konversi",
+        "Ajakan bertindak yang jelas",
+        "Desain siap untuk kampanye",
+      ],
     },
-    whatsappMessage: (pkg: string, price: string, period: string) => `Hello EasyCraft, I would like to book ${pkg} at ${price} (period ${period}).`,
+    business: {
+      tier: "Creator Plan",
+      name: "Company Profile",
+      description:
+        "Untuk bisnis yang butuh wajah online profesional: info perusahaan, layanan, dan portofolio dalam satu website.",
+      features: [
+        "Profil bisnis yang modern",
+        "Informasi perusahaan dan deskripsi layanan",
+        "Presentasi portofolio",
+        "Tata letak responsif",
+        "Integrasi kontak dan WhatsApp",
+      ],
+    },
+    commerce: {
+      tier: "Enterprise Plan",
+      name: "E-Commerce",
+      description:
+        "Untuk bisnis yang ingin jualan online: katalog, keranjang, checkout, sampai payment gateway.",
+      features: [
+        "Etalase dan katalog produk",
+        "Halaman detail produk",
+        "Keranjang belanja",
+        "Checkout yang sederhana",
+        "Integrasi payment gateway",
+      ],
+    },
   },
-} as const satisfies Record<Locale, unknown>;
+  whatsappMessage: (pkg: string, price: string, period: string) =>
+    `Halo KrafNifo, saya ingin memesan paket ${pkg} dengan harga ${price} (periode ${period}).`,
+} as const;
 
 const jakartaParts = new Intl.DateTimeFormat("en-US", {
   timeZone: "Asia/Jakarta",
@@ -146,8 +154,8 @@ export function formatRupiah(amount: number): string {
   return `Rp${String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
 }
 
-export function periodLabel(period: PeriodRef, locale: Locale = "id"): string {
-  return `${pricingText[locale].periods[period.id]} ${period.year}`;
+export function periodLabel(period: PeriodRef): string {
+  return `${pricingText.periods[period.id]} ${period.year}`;
 }
 
 export type PackageOffer = {
@@ -155,34 +163,35 @@ export type PackageOffer = {
   tier: string;
   name: string;
   description: string;
+  features: readonly string[];
   price: string;
   previousPrice: string;
-  // WhatsApp link carrying this package and exactly the price shown; null when no channel is set.
+  // Tautan WhatsApp berisi paket dan harga yang persis tampil; null bila belum ada kanal.
   orderHref: string | null;
 };
 
-// Everything a pricing card shows and sends, derived from one date so the two cannot drift apart.
-export function getPackageOffers(date: Date, locale: Locale = "id"): PackageOffer[] {
-  const text = pricingText[locale];
+// Semua yang tampil dan terkirim dari satu tanggal, supaya tidak pernah berbeda.
+export function getPackageOffers(date: Date): PackageOffer[] {
   const { current, previous } = getPricing(date);
   return packageOrder.map((id) => {
-    const pkg = text.packages[id];
+    const pkg = pricingText.packages[id];
     const price = formatRupiah(current.prices[id]);
-    const message = text.whatsappMessage(
+    const message = pricingText.whatsappMessage(
       `${pkg.tier} — ${pkg.name}`,
       price,
-      periodLabel(current, locale),
+      periodLabel(current),
     );
     return {
       id,
       tier: pkg.tier,
       name: pkg.name,
       description: pkg.description,
+      features: pkg.features,
       price,
       previousPrice: formatRupiah(previous.prices[id]),
       orderHref: contact.whatsappUrl
         ? `${contact.whatsappUrl}?text=${encodeURIComponent(message)}`
-        : contactHref,
+        : null,
     };
   });
 }

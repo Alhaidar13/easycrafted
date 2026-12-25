@@ -1,26 +1,35 @@
-# Easycrafted
+# KrafNifo
 
-/skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
+Website jasa pembuatan website. Hasil redesain total dari proyek EasyCraft, dengan tema gelap sinematik, efek kaca, dan cahaya ungu/pink/oranye.
 
-This project was built with [Lovable](https://lovable.dev).
+## Stack
+TanStack Start + React 19 + Tailwind v4 + Motion. Framework asli dipertahankan (target deploy Lovable/Cloudflare Worker).
 
-**Live app**: https://easycrafted.lovable.app
+## Struktur halaman
+Navbar > Hero > Tentang > Layanan > Kenapa KrafNifo > Harga > Portofolio > Testimoni > Kontak > CTA Akhir > Footer.
+Tombol WhatsApp melayang dan CTA "Konsultasi Dulu" tetap ada.
 
-## Build with Lovable
+## Yang perlu Anda isi sendiri
+| Hal | Lokasi |
+| --- | --- |
+| Harga, isi paket, bonus | `src/config/pricing.ts` |
+| Screenshot portofolio (4 proyek x 3 slide) | `src/assets/portfolio/<id>/slide-N.webp` (lihat README di folder itu) |
+| Daftar proyek, deskripsi, URL | `src/config/portfolio.ts` |
+| Testimoni asli (maks. 12) dan foto | `src/config/testimonials.ts`, `public/images/testimonials/` |
+| EmailJS | `.env` (lihat `docs/EMAILJS_SETUP.md`) |
+| Nomor WhatsApp, email | `src/config/site.ts` |
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/462f40b5-fd09-4d64-9e82-76d5181dbb6f).
+Bagian **Testimoni tidak tampil** sampai `testimonials.ts` diisi testimoni asli. Galeri portofolio menampilkan kartu netral bernama proyek sampai screenshot diunggah.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Perintah
 ```
+npm install --legacy-peer-deps
+npm run dev
+npm run build
+npm test
+```
+
+## Catatan
+- Harga mengikuti jadwal periode (zona waktu Jakarta) dan tervalidasi ulang saat pemesanan.
+- Seni abstrak kartu harga ada di `public/images/pricing/` (ilustrasi dekoratif, bukan karya portofolio).
+- Animasi menghormati `prefers-reduced-motion`.

@@ -1,25 +1,24 @@
-export type NavLink = { label: string; hash?: string };
+export type NavLink = { label: string; hash: string };
+
+export const brand = {
+  name: "KrafNifo",
+  tagline: "Website yang rapi, cepat, dan siap dipakai jualan.",
+};
 
 export const navLinks: NavLink[] = [
-  { label: "Home", hash: "home" },
-  { label: "Services", hash: "services" },
-  { label: "Pricing", hash: "pricing" },
-  { label: "Portfolio", hash: "portfolio" },
-  { label: "About", hash: "about" },
+  { label: "Beranda", hash: "home" },
+  { label: "Tentang", hash: "about" },
+  { label: "Layanan", hash: "services" },
+  { label: "Harga", hash: "pricing" },
+  { label: "Portofolio", hash: "portfolio" },
+  { label: "Kontak", hash: "contact" },
 ];
 
-export const footerLinks: NavLink[] = [
-  { label: "Home", hash: "home" },
-  { label: "About", hash: "about" },
-  { label: "Services", hash: "services" },
-  { label: "Pricing", hash: "pricing" },
-  { label: "Portfolio", hash: "portfolio" },
-  { label: "Contact", hash: "contact" },
-];
+export const footerLinks: NavLink[] = navLinks;
 
-export const serviceLinks = ["Business Website", "E-Commerce Website", "Landing Page"];
+export const serviceLinks = ["Website Bisnis", "Toko Online", "Landing Page"];
 
-// Only real contact details go here; leave a field empty until the owner provides it.
+// Hanya detail kontak asli yang ada di sini; kosongkan sampai pemilik memberi datanya.
 export const contact = {
   email: "fikrialhaidar17@gmail.com",
   whatsapp: "0877-9789-0306",
@@ -27,6 +26,12 @@ export const contact = {
   location: "Indonesia",
 };
 
-// Where "Start Your Project" style buttons lead once a real channel is set.
-export const contactHref: string | null =
-  contact.whatsappUrl || (contact.email ? `mailto:${contact.email}` : null);
+export const consultMessage =
+  "Halo KrafNifo, saya ingin konsultasi dulu soal pembuatan website.";
+
+// Tujuan tombol "Konsultasi Dulu": WhatsApp dengan pesan pembuka.
+export const contactHref: string | null = contact.whatsappUrl
+  ? `${contact.whatsappUrl}?text=${encodeURIComponent(consultMessage)}`
+  : contact.email
+    ? `mailto:${contact.email}`
+    : null;

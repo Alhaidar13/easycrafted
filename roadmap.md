@@ -1,2 +1,1 @@
-# Current tasks
-- None open. Website imported and the uploaded revision notes applied.
+- None open. Next: upload portfolio screenshots (STEP 2), add verified testimonials, connect EmailJS.

@@ -32,35 +32,15 @@
  */
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-surface: var(--surface);
-  --color-primary-deep: var(--primary-deep);
-  --color-brand-blue: var(--brand-blue);
+  --color-glass: var(--glass);
   --color-whatsapp: var(--whatsapp);
   --color-subtle-foreground: var(--subtle-foreground);
-  --color-noue-bg: var(--noue-bg);
-  --color-noue-ink: var(--noue-ink);
-  --color-noue-accent: var(--noue-accent);
-  --color-fruvella-bg: var(--fruvella-bg);
-  --color-fruvella-ink: var(--fruvella-ink);
-  --color-fruvella-accent: var(--fruvella-accent);
-  --color-fruvella-leaf: var(--fruvella-leaf);
-  --color-fruvella-berry: var(--fruvella-berry);
-  --color-dine-bg: var(--dine-bg);
-  --color-dine-ink: var(--dine-ink);
-  --color-dine-accent: var(--dine-accent);
-  --color-dine-wine: var(--dine-wine);
-  --color-vellorae-bg: var(--vellorae-bg);
-  --color-vellorae-ink: var(--vellorae-ink);
-  --color-vellorae-accent: var(--vellorae-accent);
-  --color-vellorae-rose: var(--vellorae-rose);
-  --color-legal-bg: var(--legal-bg);
-  --color-legal-ink: var(--legal-ink);
-  --color-legal-accent: var(--legal-accent);
-  --color-fit-bg: var(--fit-bg);
-  --color-fit-ink: var(--fit-ink);
-  --color-fit-accent: var(--fit-accent);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-violet: var(--brand-violet);
   --shadow-glow: var(--glow);
   --shadow-glow-strong: var(--glow-strong);
   --shadow-depth: var(--depth);
@@ -110,74 +90,51 @@
   color-scheme: dark;
   --radius: 0.875rem;
 
-  /* Easycraft palette (dark only) */
-  --background: oklch(0.1149 0 0); /* #050505 */
-  --surface: oklch(0.1505 0.0214 283.53); /* #0A0A14 */
-  --foreground: oklch(1 0 0); /* #FFFFFF */
-  --card: oklch(0.2093 0.0323 262.41); /* #101827 */
+  /* KrafNifo: hitam sinematik, putih, cahaya ungu/pink/oranye */
+  --background: oklch(0.08 0 0);
+  --surface: oklch(0.12 0.01 290);
+  --glass: oklch(1 0 0 / 5%);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.14 0.015 290);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: oklch(0.14 0.015 290);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.6056 0.2189 292.72); /* #8B5CF6 */
-  --primary-deep: oklch(0.49 0.24 285);
+  --primary: oklch(0.62 0.24 300);
   --primary-foreground: oklch(1 0 0);
-  --brand-blue: oklch(0.5461 0.2152 262.88); /* #2563EB */
-  --whatsapp: #25d366; /* official WhatsApp green */
-  --secondary: var(--surface);
+  --brand-violet: oklch(0.55 0.26 295);
+  --brand-pink: oklch(0.68 0.24 350);
+  --brand-orange: oklch(0.74 0.17 55);
+  --whatsapp: #25d366;
+  --secondary: oklch(0.16 0.015 290);
   --secondary-foreground: var(--foreground);
-  --muted: var(--surface);
-  --muted-foreground: oklch(0.7118 0.0129 286.07); /* #A1A1AA */
-  --subtle-foreground: oklch(0.5517 0.0138 285.94); /* #71717A */
-  --accent: oklch(1 0 0 / 6%);
+  --muted: oklch(0.14 0.01 290);
+  --muted-foreground: oklch(0.74 0.012 290);
+  --subtle-foreground: oklch(0.58 0.014 290);
+  --accent: oklch(1 0 0 / 7%);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.98 0.003 247);
+  --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
-  --ring: var(--primary);
+  --ring: oklch(0.72 0.2 310);
 
-  /* Portfolio concept palettes: each project preview has its own identity. */
-  --noue-bg: oklch(0.94 0.018 80);
-  --noue-ink: oklch(0.24 0.015 60);
-  --noue-accent: oklch(0.62 0.075 50);
-  --fruvella-bg: oklch(0.97 0.035 100);
-  --fruvella-ink: oklch(0.3 0.07 150);
-  --fruvella-accent: oklch(0.77 0.17 62);
-  --fruvella-leaf: oklch(0.72 0.17 140);
-  --fruvella-berry: oklch(0.6 0.2 5);
-  --dine-bg: oklch(0.19 0.025 35);
-  --dine-ink: oklch(0.95 0.02 85);
-  --dine-accent: oklch(0.78 0.12 80);
-  --dine-wine: oklch(0.42 0.14 20);
-  --vellorae-bg: oklch(0.94 0.022 20);
-  --vellorae-ink: oklch(0.25 0.04 350);
-  --vellorae-accent: oklch(0.68 0.1 75);
-  --vellorae-rose: oklch(0.8 0.07 15);
-  --legal-bg: oklch(0.97 0.008 250);
-  --legal-ink: oklch(0.25 0.06 260);
-  --legal-accent: oklch(0.5 0.13 255);
-  --fit-bg: oklch(0.17 0.01 250);
-  --fit-ink: oklch(0.97 0 0);
-  --fit-accent: oklch(0.88 0.2 125);
-
-  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-deep));
-  --gradient-brand: linear-gradient(120deg, var(--primary), var(--brand-blue));
+  --gradient-brand: linear-gradient(110deg, oklch(0.78 0.16 60), oklch(0.7 0.24 350) 45%, oklch(0.62 0.26 300));
   --glow:
     0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
     0 8px 24px -10px color-mix(in oklab, var(--primary) 70%, transparent);
   --glow-strong:
-    0 0 0 1px color-mix(in oklab, var(--primary) 55%, transparent),
-    0 0 40px -6px color-mix(in oklab, var(--primary) 75%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--brand-pink) 45%, transparent),
+    0 0 44px -8px color-mix(in oklab, var(--primary) 75%, transparent);
   --depth:
-    0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent),
-    0 28px 56px -28px color-mix(in oklab, var(--primary) 55%, transparent),
-    0 12px 24px -16px oklch(0 0 0 / 60%);
+    0 0 0 1px oklch(1 0 0 / 8%),
+    0 40px 80px -40px color-mix(in oklab, var(--primary) 60%, transparent),
+    0 16px 32px -16px oklch(0 0 0 / 70%);
 
   --chart-1: var(--primary);
-  --chart-2: var(--brand-blue);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.696 0.17 162.48);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --chart-2: var(--brand-pink);
+  --chart-3: var(--brand-orange);
+  --chart-4: oklch(0.7 0.17 162);
+  --chart-5: oklch(0.65 0.25 16);
   --sidebar: var(--surface);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -188,82 +145,34 @@
   --sidebar-ring: var(--ring);
 }
 
-@utility bg-gradient-primary {
-  background-image: var(--gradient-primary);
-}
-
 @utility text-gradient-brand {
   background-image: var(--gradient-brand);
   background-clip: text;
   color: transparent;
 }
 
-@keyframes brand-gradient-drift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+@utility glass {
+  background-image: linear-gradient(160deg, oklch(1 0 0 / 9%), oklch(1 0 0 / 3%));
+  border: 1px solid oklch(1 0 0 / 12%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 24px 60px -28px oklch(0 0 0 / 80%), inset 0 1px 0 oklch(1 0 0 / 8%);
 }
 
-@utility text-gradient-animated {
-  background-size: 200% 200%;
-  animation: brand-gradient-drift 8s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-/* Soft purple + blue light, used behind the top of the page. */
+/* Cahaya lembut di belakang bagian atas halaman. */
 @utility ambient-glow {
   background-image:
-    radial-gradient(
-      56rem 30rem at 12% -8%,
-      color-mix(in oklab, var(--primary) 20%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      48rem 28rem at 92% 0%,
-      color-mix(in oklab, var(--brand-blue) 16%, transparent),
-      transparent 70%
-    );
+    radial-gradient(48rem 26rem at 10% -6%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
+    radial-gradient(44rem 26rem at 95% 0%, color-mix(in oklab, var(--brand-pink) 12%, transparent), transparent 70%);
 }
 
-/* Cursor-following light on cards; --spot-x/--spot-y are set from the pointer. */
-@utility spotlight {
-  background-image: radial-gradient(
-    24rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    color-mix(in oklab, var(--primary) 22%, transparent),
-    color-mix(in oklab, var(--brand-blue) 10%, transparent) 45%,
-    transparent 70%
-  );
-}
-
-/* Faint grid that fades out away from the top of its box. */
-@utility bg-grid-faint {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 4.5rem 4.5rem;
-  opacity: 0.5;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 75%);
-}
-
-/* Light sweep across primary buttons on hover. */
+/* Kilau menyapu tombol saat hover. */
 @utility btn-sheen {
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: linear-gradient(
-      110deg,
-      transparent 30%,
-      color-mix(in oklab, var(--foreground) 28%, transparent) 50%,
-      transparent 70%
-    );
+    background-image: linear-gradient(110deg, transparent 30%, oklch(1 0 0 / 30%) 50%, transparent 70%);
     translate: -120% 0;
     transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -277,139 +186,78 @@
   }
 }
 
-/* Slow ambient motion. Transform-only, and switched off for reduced motion. */
 @keyframes drift-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4%, 6%, 0) scale(1.08);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 6%, 0) scale(1.08); }
 }
-
 @keyframes drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.06);
-  }
-  50% {
-    transform: translate3d(-5%, -4%, 0) scale(1);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.06); }
+  50% { transform: translate3d(-5%, -4%, 0) scale(1); }
 }
-
 @keyframes float-y {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -14px, 0) rotate(6deg);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+@keyframes planet-breathe {
+  0%, 100% { opacity: 0.92; transform: translate3d(-50%, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(-50%, -1.2%, 0) scale(1.025); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes shoot {
+  0% { transform: translate3d(0, 0, 0) rotate(var(--angle)); opacity: 0; }
+  8% { opacity: 1; }
+  40%, 100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--angle)); opacity: 0; }
 }
 
 @utility orb-drift {
   animation: drift-a 22s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
-
 @utility orb-drift-reverse {
   animation: drift-b 28s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
-
 @utility float-slow {
-  animation: float-y 9s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+  animation: float-y 7s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility float-slow-alt {
+  animation: float-y 9s ease-in-out -3s infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility planet-breathe {
+  animation: planet-breathe 10s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility star-twinkle {
+  animation: twinkle var(--tw, 4s) ease-in-out var(--td, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; opacity: 0.6; }
+}
+@utility star-shoot {
+  animation: shoot var(--dur, 9s) ease-out var(--delay, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; opacity: 0; }
 }
 
-/* Slow band of brand light behind the hero headline. Transform and opacity only. */
-@keyframes aurora-shift {
-  0%,
-  100% {
-    transform: translate3d(-6%, 0, 0) rotate(-5deg) scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translate3d(6%, 5%, 0) rotate(4deg) scale(1.08);
-    opacity: 0.9;
-  }
-}
-
-@utility hero-aurora {
-  background-image: linear-gradient(
-    100deg,
-    transparent 8%,
-    color-mix(in oklab, var(--primary) 30%, transparent) 36%,
-    color-mix(in oklab, var(--brand-blue) 26%, transparent) 62%,
-    transparent 92%
-  );
-  filter: blur(64px);
-  animation: aurora-shift 16s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    opacity: 0.6;
-  }
-}
-
-/* Soft light line marking the top of a section. */
-@utility glow-line {
-  background-image: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in oklab, var(--primary) 60%, transparent),
-    color-mix(in oklab, var(--brand-blue) 60%, transparent),
-    transparent
-  );
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
 @utility page-enter {
   animation: page-enter 480ms ease-out both;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
-/* Testimonials marquee: each track holds two identical halves, so -50% loops seamlessly. */
+/* Marquee testimoni: tiap track berisi dua salinan sama, jadi -50% menyambung mulus. */
 @keyframes marquee-x {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
-
 @utility marquee-track {
-  animation: marquee-x 70s linear infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+  animation: marquee-x var(--marquee-duration, 60s) linear infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
-
-@utility marquee-reverse {
-  animation-direction: reverse;
-}
-
-@utility marquee-paused {
-  animation-play-state: paused;
-}
-
+@utility marquee-reverse { animation-direction: reverse; }
+@utility marquee-paused { animation-play-state: paused; }
 @utility marquee-fade {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
@@ -419,18 +267,15 @@
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
+  * { border-color: var(--color-border); }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
   }
 
   body {
@@ -438,14 +283,14 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     line-height: 1.65;
+    overflow-x: clip;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
   }
+
+  ::selection { background: color-mix(in oklab, var(--primary) 55%, transparent); }
 }

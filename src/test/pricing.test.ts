@@ -56,9 +56,9 @@ describe("pricing schedule", () => {
       return url.searchParams.get("text");
     });
     expect(sent).toEqual([
-      "Halo EasyCraft, saya ingin memesan paket Starter — Landing Page dengan harga Rp429.000 (periode Oktober–Desember 2027).",
-      "Halo EasyCraft, saya ingin memesan paket Business — Company Profile dengan harga Rp1.100.000 (periode Oktober–Desember 2027).",
-      "Halo EasyCraft, saya ingin memesan paket Commerce — E-Commerce dengan harga Rp1.499.000 (periode Oktober–Desember 2027).",
+      "Halo KrafNifo, saya ingin memesan paket Starter Plan — Landing Page dengan harga Rp429.000 (periode Oktober–Desember 2027).",
+      "Halo KrafNifo, saya ingin memesan paket Creator Plan — Company Profile dengan harga Rp1.100.000 (periode Oktober–Desember 2027).",
+      "Halo KrafNifo, saya ingin memesan paket Enterprise Plan — E-Commerce dengan harga Rp1.499.000 (periode Oktober–Desember 2027).",
     ]);
   });
 });

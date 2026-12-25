@@ -1,23 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Benefits } from "@/components/home/Benefits";
-import { Bonus } from "@/components/home/Bonus";
-import { Faq } from "@/components/home/Faq";
-import { Features } from "@/components/home/Features";
+import { About } from "@/components/home/About";
+import { Contact } from "@/components/home/Contact";
 import { FinalCta } from "@/components/home/FinalCta";
-import { FounderNote } from "@/components/home/FounderNote";
 import { Hero } from "@/components/home/Hero";
 import { Portfolio } from "@/components/home/Portfolio";
 import { Pricing } from "@/components/home/Pricing";
 import { Services } from "@/components/home/Services";
 import { Testimonials } from "@/components/home/Testimonials";
-import { WhyWebsite } from "@/components/home/WhyWebsite";
+import { WhyChoose } from "@/components/home/WhyChoose";
 
-const title = "EasyCraft — Professional Website Development for Your Business";
+const title = "KrafNifo — Jasa Pembuatan Website untuk Bisnis Anda";
 const description =
-  "EasyCraft helps businesses build a professional digital presence through modern landing pages, company profile websites, and e-commerce solutions.";
+  "KrafNifo membuat landing page, website bisnis, dan toko online yang rapi, nyaman di HP, dan siap dipakai. Konsultasi awal gratis.";
 const keywords =
-  "Jasa pembuatan website, Jasa website UMKM, Landing page, Website company profile, Website e-commerce, Website development Indonesia";
+  "Jasa pembuatan website, Jasa website UMKM, Landing page, Website company profile, Website toko online, Pembuatan website Indonesia";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,17 +37,14 @@ function Index() {
   return (
     <>
       <Hero />
-      <WhyWebsite />
+      <About />
       <Services />
+      <WhyChoose />
       <Pricing />
-      <Features />
-      <Benefits />
       <Portfolio />
       <Testimonials />
-      <Bonus />
-      <FounderNote />
+      <Contact />
       <FinalCta />
-      <Faq />
     </>
   );
 }

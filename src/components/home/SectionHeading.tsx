@@ -1,58 +1,57 @@
-import { useLanguage } from "@/components/site/LanguageProvider";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
+import { TextReveal } from "@/components/ui-fx/TextReveal";
 import { cn } from "@/lib/utils";
 
-import { revealGroup, revealHeading, revealItem, revealLabel, revealViewport } from "./reveal";
+import { revealItem, revealLabel, revealViewport } from "./reveal";
 
-// Centered label + headline + supporting text used at the top of home page sections.
 export function SectionHeading({
   label,
-  dot = "primary",
-  children,
+  title,
+  gradientFrom,
   text,
-  className,
+  align = "center",
+  children,
 }: {
   label: string;
-  dot?: "primary" | "blue";
-  children: ReactNode;
+  title: string;
+  /** Indeks kata pertama yang digradien. */
+  gradientFrom?: number | undefined;
   text?: string;
-  className?: string;
+  align?: "center" | "left";
+  children?: ReactNode;
 }) {
-  const { t } = useLanguage();
   return (
-    <motion.div
-      variants={revealGroup}
-      initial="hidden"
-      whileInView="show"
-      viewport={revealViewport}
-      className={cn("mx-auto flex max-w-2xl flex-col items-center text-center", className)}
-    >
+    <header className={cn("max-w-2xl", align === "center" ? "mx-auto text-center" : "text-left")}>
       <motion.p
         variants={revealLabel}
-        className="inline-flex items-center gap-2.5 rounded-full border border-border bg-accent px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground"
+        initial="hidden"
+        whileInView="show"
+        viewport={revealViewport}
+        className="inline-flex items-center gap-2 rounded-full border border-border bg-accent px-4 py-1.5 text-xs font-medium text-muted-foreground"
       >
-        <span
-          aria-hidden
-          className={cn(
-            "size-1.5 rounded-full shadow-glow-strong",
-            dot === "blue" ? "bg-brand-blue" : "bg-primary",
-          )}
-        />
-        {t(label)}
+        <span aria-hidden className="size-1.5 rounded-full bg-brand-pink shadow-[0_0_10px_var(--brand-pink)]" />
+        {label}
       </motion.p>
-      <motion.h2
-        variants={revealHeading}
-        className="mt-6 text-3xl font-extrabold sm:text-4xl lg:text-5xl"
-      >
-        {children}
-      </motion.h2>
+      <TextReveal
+        text={title}
+        as="h2"
+        gradientFrom={gradientFrom}
+        className="mt-5 text-balance text-3xl font-medium sm:text-4xl lg:text-5xl"
+      />
       {text ? (
-        <motion.p variants={revealItem} className="mt-5 text-base text-muted-foreground sm:text-lg">
-          {t(text)}
+        <motion.p
+          variants={revealItem}
+          initial="hidden"
+          whileInView="show"
+          viewport={revealViewport}
+          className="mt-5 text-pretty text-base text-muted-foreground sm:text-lg"
+        >
+          {text}
         </motion.p>
       ) : null}
-    </motion.div>
+      {children}
+    </header>
   );
 }
